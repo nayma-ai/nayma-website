@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { PageIntro, SiteFooter, SiteHeader } from "../components/site-chrome";
+
+export const metadata: Metadata = {
+  title: "Careers",
+  description:
+    "Join NAYMA to design, build, and market focused AI-powered products across SaaS, developer tools, and consumer apps.",
+  alternates: { canonical: "https://nayma.ai/careers" },
+};
 
 const roles = [["01", "Designer", "Shape the identity, product experiences, and clear systems behind NAYMA."], ["02", "Marketing", "Tell the stories of focused products built for real enterprise problems."]];
 
