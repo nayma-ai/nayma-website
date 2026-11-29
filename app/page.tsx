@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "./components/site-chrome";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://nayma.ai/",
+  },
+};
 
 type ProductAction = {
   label: string;
@@ -18,7 +25,10 @@ const products = [
       "Connect to 19 database engines or open CSV, Parquet, JSON/JSONL, and Excel files. Ask questions in plain language and inspect the SQL and rows behind the answers. Draft SQL with AI or connect coding assistants like Claude Code and Cursor through the built-in local MCP server.",
     capabilities: ["Business Ask", "AI-Assisted SQL", "Built-in MCP", "19 Database Engines + Files"],
     audience: "Developers, analysts & data teams",
-    actions: [{ label: "Download Rowwise", href: "https://rowwise.dev/#download", external: true }],
+    actions: [
+      { label: "Explore Rowwise", href: "https://rowwise.dev/", external: true },
+      { label: "MCP Guide", href: "https://rowwise.dev/mcp/", external: true },
+    ],
   },
   {
     key: "relaya",
@@ -329,7 +339,7 @@ export default function Home() {
         <div className="engineering-grid">
           <div className="engineering-lead"><p className="section-label">Engineering / resources</p><h2>Inspect the work behind the products.</h2><p>Architecture, documentation, and public technical work make our decisions easier for the teams expected to trust them.</p></div>
           <div className="resource-index">
-            <a href="https://rowwise.dev" target="_blank" rel="noreferrer"><span>Documentation</span><strong>Rowwise data workspace & built-in MCP</strong><b aria-hidden="true">↗</b></a>
+            <a href="https://rowwise.dev/mcp/" target="_blank" rel="noreferrer"><span>MCP Guide</span><strong>Rowwise data workspace & built-in MCP</strong><b aria-hidden="true">↗</b></a>
             <Link href="/roadmap"><span>Roadmap</span><strong>Product direction across the NAYMA ecosystem</strong><b aria-hidden="true">→</b></Link>
             <a href="https://github.com/nayma-ai" target="_blank" rel="noreferrer"><span>GitHub</span><strong>NAYMA repositories and engineering work</strong><b aria-hidden="true">↗</b></a>
             <Link href="/contact"><span>Contact</span><strong>Review requirements with the product team</strong><b aria-hidden="true">→</b></Link>

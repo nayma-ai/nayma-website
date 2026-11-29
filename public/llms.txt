@@ -1,0 +1,37 @@
+# NAYMA
+
+> NAYMA is an independent software company building AI-powered products—SaaS platforms, developer tools, and consumer apps—alongside enterprise AI engineering, agents, private AI deployment, model fine-tuning, and data integration.
+
+## Overview
+
+- Website: https://nayma.ai/
+- Headquarters: Kolkata, India
+- General inquiries: mailto:hello@nayma.ai
+- Sales: mailto:sales@nayma.ai
+- Support: mailto:support@nayma.ai
+- GitHub: https://github.com/nayma-ai
+- X: https://x.com/nayma_ai
+- LinkedIn: https://www.linkedin.com/company/nayma-ai/
+
+## Products
+
+- [Rowwise](https://rowwise.dev/): Local-first desktop database client for macOS, Windows, and Linux with 19 database engines + CSV/Parquet/JSON/Excel files, Business Ask with evidence, AI-assisted SQL, and a built-in local MCP server ([MCP guide](https://rowwise.dev/mcp/), [Changelog](https://rowwise.dev/changelog/))
+- [Relaya](https://relayahq.com/): AI-native CRM that turns conversations, activity, and relationship signals into shared context and next actions
+- **Qayro** ([early access](https://nayma.ai/contact)): AI-powered finance and workflow automation for invoices, purchase orders, three-way matching, and ERP approvals
+- [Nida](https://nida.to/): Developer-first transactional email and communications infrastructure with typed SDKs, webhooks, and delivery visibility
+- [Rolwise](https://rolwise.com/): AI-native hiring suite for candidate sourcing, calibrated fit scoring, outreach, and screening pipelines
+- [Nurae](https://nurae.ai/): Multilingual AI customer agents grounded in your own knowledge with citations and human handoff
+- [Leen](https://leen.fit/): Local-first food journal for iPhone supporting text, voice, and photo logging in English and Arabic
+
+## Enterprise Solutions
+
+- AI Agents, Private AI (on-premises / air-gapped), Model Fine-tuning, AI for Data, Enterprise Integration, and hands-on AI Engineering
+
+## Pages
+
+- [Home](https://nayma.ai/)
+- [Product Roadmap](https://nayma.ai/roadmap)
+- [Careers](https://nayma.ai/careers)
+- [Contact](https://nayma.ai/contact)
+- [Privacy Policy](https://nayma.ai/privacy)
+- [Terms of Service](https://nayma.ai/terms)

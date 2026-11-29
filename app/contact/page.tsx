@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { PageIntro, SiteFooter, SiteHeader } from "../components/site-chrome";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Get in touch with NAYMA for general enquiries, product sales, enterprise AI engagements, or customer support.",
+  alternates: { canonical: "https://nayma.ai/contact" },
+};
 
 const contacts = [
   ["General", "hello@nayma.ai", "Questions, partnerships, and everything else."],
