@@ -12,13 +12,13 @@ const products = [
     key: "rowwise",
     number: "01",
     name: "ROWWISE",
-    eyebrow: "Developer tools · Data workspace for macOS",
+    eyebrow: "Developer tools · macOS, Windows, and Linux",
     headline: "From data to answers. SQL, business context, and MCP in one workspace.",
     description:
-      "A macOS workspace that connects to 19 databases and local files, turns plain-language questions into business answers, drafts SQL with AI, and plugs coding assistants like Claude Code and Cursor into live schema and query context through a built-in MCP server.",
-    capabilities: ["Business Ask", "AI-Assisted SQL", "Built-in MCP", "19+ Connectors"],
+      "Connect to 19 database engines or open CSV, Parquet, JSON/JSONL, and Excel files. Ask questions in plain language and inspect the SQL and rows behind the answers. Draft SQL with AI or connect coding assistants like Claude Code and Cursor through the built-in local MCP server.",
+    capabilities: ["Business Ask", "AI-Assisted SQL", "Built-in MCP", "19 Database Engines + Files"],
     audience: "Developers, analysts & data teams",
-    actions: [{ label: "Visit Rowwise", href: "https://rowwise.dev", external: true }],
+    actions: [{ label: "Download Rowwise", href: "https://rowwise.dev/#download", external: true }],
   },
   {
     key: "relaya",
