@@ -1,6 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
+import {
+  absoluteUrl,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  JsonLd,
+  OG_IMAGE,
+  ORGANIZATION_ID,
+  SITE_NAME,
+  SITE_URL,
+  WEBSITE_ID,
+} from "./seo";
 
 const GA_MEASUREMENT_ID = "G-XNSVRXYFXT";
 
@@ -9,20 +20,44 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://nayma.ai/#organization",
-      name: "NAYMA",
-      url: "https://nayma.ai/",
-      logo: "https://nayma.ai/icon-512.png",
+      "@id": ORGANIZATION_ID,
+      name: SITE_NAME,
+      alternateName: "NAYMA AI",
+      url: absoluteUrl("/"),
+      logo: {
+        "@type": "ImageObject",
+        "@id": `${SITE_URL}/#logo`,
+        url: `${SITE_URL}/icon-512.png`,
+        width: 512,
+        height: 512,
+        caption: SITE_NAME,
+      },
+      image: { "@id": `${SITE_URL}/#logo` },
       email: "hello@nayma.ai",
-      description:
-        "NAYMA builds AI-powered products—SaaS platforms, developer tools, and consumer apps—plus the agents, models, and intelligence behind them.",
+      description: DEFAULT_DESCRIPTION,
+      slogan: "Products. Platforms. Intelligence.",
       address: {
         "@type": "PostalAddress",
         streetAddress:
           "#7, 15th Floor, Aurora Waterfront, GN 34/1, GN Block, Salt Lake, Sector 5",
         addressLocality: "Kolkata",
+        addressRegion: "West Bengal",
         addressCountry: "IN",
       },
+      contactPoint: [
+        { "@type": "ContactPoint", contactType: "customer service", email: "hello@nayma.ai", availableLanguage: ["English"] },
+        { "@type": "ContactPoint", contactType: "sales", email: "sales@nayma.ai", availableLanguage: ["English"] },
+        { "@type": "ContactPoint", contactType: "technical support", email: "support@nayma.ai", availableLanguage: ["English"] },
+      ],
+      knowsAbout: [
+        "Artificial intelligence",
+        "AI agents",
+        "Private AI deployment",
+        "Model fine-tuning",
+        "Developer tools",
+        "SaaS platforms",
+        "Enterprise integration",
+      ],
       sameAs: [
         "https://x.com/nayma_ai",
         "https://github.com/nayma-ai",
@@ -31,36 +66,47 @@ const structuredData = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://nayma.ai/#website",
-      url: "https://nayma.ai/",
-      name: "NAYMA",
-      publisher: { "@id": "https://nayma.ai/#organization" },
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://rowwise.dev/#software",
-      name: "Rowwise",
-      url: "https://rowwise.dev/",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "macOS, Windows, Linux",
-      description:
-        "Local-first desktop database client with 19 database connectors + local files, Business Ask with evidence, AI-assisted SQL, and built-in local MCP.",
-      author: { "@id": "https://nayma.ai/#organization" },
-      publisher: { "@id": "https://nayma.ai/#organization" },
+      "@id": WEBSITE_ID,
+      url: absoluteUrl("/"),
+      name: SITE_NAME,
+      description: DEFAULT_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": ORGANIZATION_ID },
     },
   ],
 };
 
+export const viewport: Viewport = {
+  themeColor: "#f2eee6",
+  colorScheme: "light",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.GITHUB_ACTIONS ? "https://nayma.ai" : "http://localhost:3000",
-  ),
+  // Always resolve social/canonical URLs against production, even for local builds.
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "NAYMA — Products. Platforms. Intelligence.",
+    default: DEFAULT_TITLE,
     template: "%s — NAYMA",
   },
-  description:
-    "NAYMA builds AI-powered products—SaaS platforms, developer tools, and consumer apps—plus the agents, models, and intelligence behind them.",
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: absoluteUrl("/") }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  manifest: "/site.webmanifest",
+  formatDetection: { telephone: false, address: false, email: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/icon-256.png", sizes: "256x256", type: "image/png" },
@@ -71,21 +117,20 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "NAYMA",
+    siteName: SITE_NAME,
     locale: "en_US",
-    url: "https://nayma.ai/",
-    title: "NAYMA — Products. Platforms. Intelligence.",
-    description:
-      "NAYMA builds AI-powered products—SaaS platforms, developer tools, and consumer apps—plus the agents, models, and intelligence behind them.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "NAYMA" }],
+    url: absoluteUrl("/"),
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     site: "@nayma_ai",
-    title: "NAYMA — Products. Platforms. Intelligence.",
-    description:
-      "NAYMA builds AI-powered products—SaaS platforms, developer tools, and consumer apps—plus the agents, models, and intelligence behind them.",
-    images: ["/og.png"],
+    creator: "@nayma_ai",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -93,10 +138,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <JsonLd data={structuredData} />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
