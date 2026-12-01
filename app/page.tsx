@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "./components/site-chrome";
+import { absoluteUrl, DEFAULT_DESCRIPTION, DEFAULT_TITLE, JsonLd, ORGANIZATION_ID, WEBSITE_ID } from "./seo";
 
 export const metadata: Metadata = {
+  title: { absolute: DEFAULT_TITLE },
   alternates: {
-    canonical: "https://nayma.ai/",
+    canonical: absoluteUrl("/"),
   },
 };
 
@@ -240,9 +242,79 @@ function ProductAction({ action }: { action: ProductAction }) {
   return <Link className="product-action" href={action.href}>{action.label}<span aria-hidden="true">→</span></Link>;
 }
 
+const productSchema: Record<string, { url: string; category: string; os?: string; type?: string }> = {
+  rowwise: { url: "https://rowwise.dev/", category: "DeveloperApplication", os: "macOS, Windows, Linux" },
+  relaya: { url: "https://relayahq.com/", category: "BusinessApplication", os: "Web" },
+  qayro: { url: absoluteUrl("/contact"), category: "FinanceApplication", os: "Web" },
+  nida: { url: "https://nida.to/", category: "DeveloperApplication", os: "Web" },
+  rolwise: { url: "https://rolwise.com/", category: "BusinessApplication", os: "Web" },
+  nurae: { url: "https://nurae.ai/", category: "BusinessApplication", os: "Web" },
+  leen: { url: "https://leen.fit/", category: "HealthApplication", os: "iOS", type: "MobileApplication" },
+};
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${absoluteUrl("/")}#webpage`,
+      url: absoluteUrl("/"),
+      name: DEFAULT_TITLE,
+      description: DEFAULT_DESCRIPTION,
+      inLanguage: "en",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORGANIZATION_ID },
+      mainEntity: { "@id": `${absoluteUrl("/")}#products` },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${absoluteUrl("/")}#products`,
+      name: "NAYMA products",
+      numberOfItems: products.length,
+      itemListElement: products.map((product, index) => {
+        const meta = productSchema[product.key];
+        const name = product.name.charAt(0) + product.name.slice(1).toLowerCase();
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": meta.type ?? "SoftwareApplication",
+            "@id": product.key === "rowwise" ? "https://rowwise.dev/#software" : `${absoluteUrl("/")}#${product.key}`,
+            name,
+            url: meta.url,
+            description: product.description,
+            applicationCategory: meta.category,
+            ...(meta.os ? { operatingSystem: meta.os } : {}),
+            featureList: product.capabilities,
+            audience: { "@type": "Audience", audienceType: product.audience },
+            author: { "@id": ORGANIZATION_ID },
+            publisher: { "@id": ORGANIZATION_ID },
+          },
+        };
+      }),
+    },
+    {
+      "@type": "OfferCatalog",
+      "@id": `${absoluteUrl("/")}#solutions`,
+      name: "NAYMA enterprise AI solutions",
+      itemListElement: enterpriseSolutions.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.name,
+          description: service.copy,
+          provider: { "@id": ORGANIZATION_ID },
+          areaServed: "Worldwide",
+        },
+      })),
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <main>
+      <JsonLd data={homeJsonLd} />
       <SiteHeader />
 
       <section className="hero shell" id="top">

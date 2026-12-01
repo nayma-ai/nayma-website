@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { PageIntro, SiteFooter, SiteHeader } from "../components/site-chrome";
+import { JsonLd, pageJsonLd, pageMetadata } from "../seo";
 
-export const metadata: Metadata = {
+const page = {
   title: "Contact",
   description:
     "Get in touch with NAYMA for general enquiries, product sales, enterprise AI engagements, or customer support.",
-  alternates: { canonical: "https://nayma.ai/contact" },
+  path: "/contact",
 };
+
+export const metadata: Metadata = pageMetadata(page);
 
 const contacts = [
   ["General", "hello@nayma.ai", "Questions, partnerships, and everything else."],
@@ -15,5 +18,5 @@ const contacts = [
 ];
 
 export default function ContactPage() {
-  return <main><SiteHeader /><PageIntro eyebrow="Contact" title={<>Let&apos;s build<br /><em>what&apos;s next.</em></>}>Whether you are exploring a product, looking for support, or want to start a conversation, the right team is one email away.</PageIntro><section className="contact-options shell">{contacts.map(([label, email, copy], index) => <a className="contact-option" href={`mailto:${email}`} key={email}><span>0{index + 1}</span><div><h2>{label}</h2><p>{copy}</p></div><strong>{email} ↗</strong></a>)}</section><SiteFooter /></main>;
+  return <main><JsonLd data={pageJsonLd({ ...page, type: "ContactPage" })} /><SiteHeader /><PageIntro eyebrow="Contact" title={<>Let&apos;s build<br /><em>what&apos;s next.</em></>}>Whether you are exploring a product, looking for support, or want to start a conversation, the right team is one email away.</PageIntro><section className="contact-options shell">{contacts.map(([label, email, copy], index) => <a className="contact-option" href={`mailto:${email}`} key={email}><span>0{index + 1}</span><div><h2>{label}</h2><p>{copy}</p></div><strong>{email} ↗</strong></a>)}</section><SiteFooter /></main>;
 }
